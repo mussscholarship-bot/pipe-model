@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>管网模型工作台 使用说明书</title>
 <style>
-:root{--bg:#0c1c23;--panel:#10252e;--ink:#dfeaee;--head:#fff;--mute:#93abb5;--line:#24434f;--accent:#43c3d7;--note:#3a2c0f;--notet:#ffdc98;--code:#1b3945}
+:root{--bg:#0d1015;--panel:#151920;--ink:#dde2ea;--head:#fff;--mute:#98a2b3;--line:#29303b;--accent:#76a7ff;--note:#3a2c0f;--notet:#ffdc98;--code:#262d38}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}
 a{color:var(--accent)}h1,h2,h3{color:var(--head);line-height:1.4;text-wrap:balance}
@@ -16,7 +16,7 @@ figure{margin:20px 0}figure img{display:block;width:100%;height:auto;border:1px 
 .note{background:var(--note);color:var(--notet);border-radius:8px;padding:12px 16px}code,kbd{background:var(--code);border-radius:4px;padding:1px 6px;font:14px Consolas,monospace}
 @media(max-width:900px){.wrap{display:block;padding:0 18px}nav{position:static;max-height:none;padding:22px 0 0}main{padding-top:22px}h1{font-size:27px}h2{font-size:22px}}
 @page{size:A4;margin:16mm 15mm}
-@media print{:root{--bg:#fff;--panel:#fff;--ink:#1c2a31;--head:#0a2a35;--mute:#53656f;--line:#ccd6db;--accent:#0b6478;--note:#fdf1dc;--notet:#6d4000;--code:#edf2f4}
+@media print{:root{--bg:#fff;--panel:#fff;--ink:#1c222c;--head:#111827;--mute:#566072;--line:#d0d6e0;--accent:#1f5fdc;--note:#fdf1dc;--notet:#6d4000;--code:#edf2f4}
 body{font-size:10.5pt;line-height:1.7}.wrap{display:block;padding:0;max-width:none}nav{position:static;max-height:none;overflow:visible;columns:2;padding:0 0 10px;font-size:10pt}nav b{column-span:all}main{padding:0}h1{font-size:23pt}h2{font-size:16pt;margin-top:26pt;break-after:avoid}h3{font-size:12pt;break-after:avoid;margin-top:16pt}figure,tr,.note{break-inside:avoid}table{font-size:9.5pt}.half{max-width:300px}.web,h1{display:none}.cover{display:block;column-span:all;font-size:23pt;font-weight:700;color:var(--head);line-height:1.4;margin-bottom:14pt}tr:first-child{break-after:avoid}}
 </style></head><body><div class="wrap">
 <nav><div class="cover">管网模型工作台<br>使用说明书</div><b>目录</b>
@@ -31,27 +31,32 @@ body{font-size:10.5pt;line-height:1.7}.wrap{display:block;padding:0;max-width:no
 <h2 id="start">1. 五分钟上手</h2>
 <p>不需要安装，也不需要注册。用电脑上的 Chrome 或 Edge 打开 <a href="https://mussscholarship-bot.github.io/pipe-model/">mussscholarship-bot.github.io/pipe-model</a>。手机也能看，但修改数据用电脑更方便。</p>
 <ol>
-<li>在首页点“真实城镇管网”。软件读入约 4900 条管线，自动修复，并完成第一次计算。</li>
+<li>在首页点“打开示例项目”。软件读入约 4900 条管线，自动修复，并完成第一次计算。</li>
 <li>左侧停在“修复”。这里列出数据里发现的问题。点任意一条，地图会移到对应位置。</li>
 <li>点左侧的“计算”。上方四个数字是当前时刻的总体情况。拖动底部的时间轴，或点播放按钮，看水压从夜里到早高峰怎样变化。</li>
 <li>放大地图，点一根管段，在右上角的卡片里点“关闭此管”。这相当于模拟爆管。左侧转到“方案”，可以看到关闭前后的对比。</li>
 <li>点“分析”，在“逐管失效分析”中点“开始分析”。软件会逐根关闭流量最大的 300 段管，排出影响最大的几段。</li>
-<li>点“导出”，再点“分析报告”。报告是网页文件，打开后可以打印成 PDF。</li>
+<li>点右上角的“导出”，再点“分析报告”。报告是网页文件，打开后可以打印成 PDF。</li>
 </ol>
 <p>做错了可以按 <kbd>Ctrl+Z</kbd> 撤销。</p>
+<h3>首页</h3>
+<figure><img src="manual/home.jpg" alt="首页，列出我的项目和示例"><figcaption>首页列出保存在本机的项目和三个示例。</figcaption></figure>
+<ul><li>点“新建项目”，选择文件或把文件拖进来。</li><li>“我的项目”按最近修改排列，点一下就能接着做。鼠标移到项目上，右上角会出现删除按钮。</li><li>在项目里点左上角的标志或“全部项目”，可以回到首页。浏览器的后退按钮也有同样的作用，不会丢失内容。</li></ul>
 <h3>三个示例的用途</h3>
 <div class="t"><table><tr><th>示例<th>适合用来</tr>
 <tr><td>真实城镇管网<td>看软件处理真实数据的效果。管线是当地公开的数据，水源水头和用水量是假设值，所以结果不代表当地的实际供水情况。</tr>
 <tr><td>练习管网<td>练习“修复”。这是虚构的 185 条管线，特意放入了断点、重复管、缺失管径等错误。</tr>
 <tr><td>EPANET 算例 Net3<td>看含水泵和水箱的模型。它是 EPANET 自带的算例，模拟 7 天。</tr></table></div>
+<p>示例可以随意修改。改动后，软件会自动把它存入“我的项目”，原来的示例保持不变。</p>
 
 <h2 id="screen">2. 认识界面</h2>
-<figure><img src="manual/fix.jpg" alt="修复页面全貌"><figcaption>左边是步骤和操作面板，中间是地图，底部是时间轴。</figcaption></figure>
+<figure><img src="manual/fix.jpg" alt="修复页面全貌"><figcaption>左边是步骤和操作面板，右边是地图，底部是时间轴。</figcaption></figure>
 <div class="t"><table><tr><th>位置<th>作用</tr>
-<tr><td>左侧竖栏<td>六个步骤：数据、修复、计算、方案、分析、导出。通常从上往下做，也可以随时跳转。打开 .inp 模型时没有“修复”。</tr>
+<tr><td>左侧竖栏<td>五个步骤：数据、修复、计算、方案、分析。通常从上往下做，也可以随时跳转。再次点击当前步骤会收起操作面板，让地图更大。打开 .inp 模型时没有“修复”。最下面是深浅色切换和帮助。</tr>
 <tr><td>操作面板<td>当前步骤的设置和结果。</tr>
 <tr><td>顶部搜索框<td>输入管线或节点编号的一部分，按回车跳到第一个结果，也可以用上下键选择。</tr>
-<tr><td>顶部按钮<td>撤销、重做、保存、打开、深色或浅色、帮助。</tr>
+<tr><td>左上角<td>点标志或“全部项目”回到首页。点项目名称打开菜单，可以重命名、下载项目文件或创建副本。旁边的文字表示是否已保存。</tr>
+<tr><td>右上角<td>撤销、重做、导出。</tr>
 <tr><td>地图左上角<td>切换“原始数据”和“模型”，选择地图按什么着色。在“数据”和“修复”中还可以隐藏问题标记。</tr>
 <tr><td>地图右侧按钮<td>从上到下：底图、放大、缩小、显示全部、显示数值、保存地图图片。</tr>
 <tr><td>右下角图例<td>各颜色的含义，以及每一类的数量。</tr>
@@ -194,11 +199,12 @@ body{font-size:10.5pt;line-height:1.7}.wrap{display:block;padding:0;max-width:no
 <h3>自定义底图</h3>
 <p>填写瓦片地址，例如 <code>https://example.com/tiles/{z}/{x}/{y}.png</code>。地址要以 https 开头，使用网络墨卡托投影（EPSG:3857）。提供瓦片的服务器需要允许跨域访问。使用前请确认你有权使用该地图。</p>
 <h3>深色与浅色界面</h3>
-<p>点顶部的“浅色”或“深色”切换。软件会记住你的选择，并自动换用在该背景上更清楚的颜色。投影或打印截图时，浅色通常更合适。导出的报告始终是浅色。</p>
+<p>点左下角或首页右上角的“浅色”或“深色”切换。软件会记住你的选择，并自动换用在该背景上更清楚的颜色。投影或打印截图时，浅色通常更合适。导出的报告始终是浅色。</p>
 <h3>国内坐标偏移</h3>
 <p>天地图使用 CGCS2000，与本软件一致。高德和百度的地图经过加偏，位置会相差几百米，不要作为自定义底图使用。</p>
 
 <h2 id="out">10. 导出与保存</h2>
+<p>点右上角的“导出”，左侧会列出可以保存的文件。</p>
 <div class="t"><table><tr><th>文件<th>内容</tr>
 <tr><td>分析报告<td>网页格式。含模型概况、计算结果、压力分布图、已完成的各项分析、数据问题和需要核实的事项。打开后点右上角可打印或另存为 PDF。有底图时，还会附上当前的地图画面。</tr>
 <tr><td>EPANET 模型 .inp<td>现状模型，可以用 EPANET 或其他兼容软件继续编辑，坐标与原始数据一致。</tr>
@@ -209,8 +215,8 @@ body{font-size:10.5pt;line-height:1.7}.wrap{display:block;padding:0;max-width:no
 <tr><td>问题清单 CSV<td>全部数据问题的位置、状态和采用值，可以交给外业人员核实。</tr></table></div>
 <p>分析报告只包含已经运行过的分析。想要完整的报告，先在“分析”中把三项都运行一遍。</p>
 <h3>保存项目</h3>
-<ul><li>软件会自动把最近一个项目保存在浏览器中。下次打开首页，点“继续上次的项目”。</li><li>点顶部的“保存”，会下载一个项目文件，含原始数据、全部设置和方案。发给同事，对方在首页打开就能接着做。</li></ul>
-<p class="note">自动保存只保留最近一个项目，清除浏览器数据时也会一起删除。重要的工作请用“保存”存成文件。项目文件含有管网数据，发送时请遵守单位的保密规定。</p>
+<ul><li>软件会自动把项目保存在这个浏览器中，可以同时保留多个。刷新或关闭网页后，内容仍在“我的项目”里。</li><li>点项目名称，选择“下载项目文件”，会得到一个 .json 文件，含原始数据、全部设置和方案。发给同事，对方用“新建项目”打开就能接着做。</li><li>想在大改之前留一份，点项目名称，选择“创建副本”。</li></ul>
+<p class="note">项目只存在当前电脑的当前浏览器中，清除浏览器数据时会一起删除。重要的项目请下载项目文件备份。项目文件含有管网数据，发送时请遵守单位的保密规定。</p>
 
 <h2 id="keys">11. 快捷键</h2>
 <div class="t"><table><tr><td>Ctrl+Z<td>撤销，最多 100 步</tr><tr><td>Ctrl+Y<td>重做，也可以用 Ctrl+Shift+Z</tr><tr><td>Ctrl+K<td>搜索编号</tr><tr><td>空格<td>播放或暂停时间轴</tr><tr><td>← →<td>前一个或后一个时刻</tr><tr><td>Esc<td>取消选择，关闭弹出的面板</tr><tr><td>滚轮<td>缩放地图</tr><tr><td>按住左键拖动<td>移动地图</tr></table></div>
